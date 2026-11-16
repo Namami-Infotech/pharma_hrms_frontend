@@ -179,6 +179,7 @@ function Sidebar({ open, onClose, variant = "permanent" }) { // Add props for mo
     if (
       route &&
       route.path &&
+      route.path !== "/dashboard" &&
       route.path !== "/notification" &&
       route.name?.toLowerCase() !== "notifications" &&
       // Offices and Regularise commented out for now

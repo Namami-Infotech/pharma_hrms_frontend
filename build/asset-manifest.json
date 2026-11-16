@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.0c85b839.css",
-    "main.js": "/static/js/main.af120bb4.js",
+    "main.js": "/static/js/main.d370f5fd.js",
     "static/js/977.0c8c3ad5.chunk.js": "/static/js/977.0c8c3ad5.chunk.js",
     "static/js/455.4480f2b0.chunk.js": "/static/js/455.4480f2b0.chunk.js",
     "static/js/453.424ae33a.chunk.js": "/static/js/453.424ae33a.chunk.js",
@@ -10,13 +10,13 @@
     "static/media/aberdure_logo.png": "/static/media/aberdure_logo.e08b6ef96e37a9d6fe03.png",
     "index.html": "/index.html",
     "main.0c85b839.css.map": "/static/css/main.0c85b839.css.map",
-    "main.af120bb4.js.map": "/static/js/main.af120bb4.js.map",
+    "main.d370f5fd.js.map": "/static/js/main.d370f5fd.js.map",
     "977.0c8c3ad5.chunk.js.map": "/static/js/977.0c8c3ad5.chunk.js.map",
     "455.4480f2b0.chunk.js.map": "/static/js/455.4480f2b0.chunk.js.map",
     "453.424ae33a.chunk.js.map": "/static/js/453.424ae33a.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.0c85b839.css",
-    "static/js/main.af120bb4.js"
+    "static/js/main.d370f5fd.js"
   ]
 }

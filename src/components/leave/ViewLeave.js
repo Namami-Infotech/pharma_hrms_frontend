@@ -136,7 +136,11 @@ function ViewLeave() {
         params,
       })
 
-      if (response.data.success) {
+      const leaveRecords = Array.isArray(response.data.data) ? response.data.data : []
+      const isEmptyResult = leaveRecords.length === 0 &&
+        response.data.message === "No tickets found."
+
+      if (response.data.success || isEmptyResult) {
         const rawLeaves = response.data.data || []
         const filteredLeaves = employees.length > 0
           ? rawLeaves.filter((leave) =>
@@ -144,8 +148,9 @@ function ViewLeave() {
             )
           : rawLeaves
         setLeaves(filteredLeaves.length > 0 ? filteredLeaves : rawLeaves)
+        setError("")
       } else {
-        setError(response.data.message)
+        setError(response.data.message || "Error fetching leave data")
       }
     } catch (error) {
       setError("Error fetching leave data")
@@ -261,6 +266,8 @@ function ViewLeave() {
   return (
     <Box
       sx={{
+        width: "100%",
+        minWidth: 0,
         p: { xs: 1, sm: 1.5 },
         bgcolor: "#f8fafc",
         height: "100%",
@@ -440,6 +447,8 @@ function ViewLeave() {
         elevation={0}
         sx={{
           flex: 1,
+          width: "100%",
+          minWidth: 0,
           minHeight: 0,
           display: "flex",
           flexDirection: "column",
@@ -451,8 +460,8 @@ function ViewLeave() {
         }}
       >
         {/* Table View */}
-        <TableContainer sx={{ flex: 1, minHeight: 0, overflowY: "auto" }}>
-            <Table stickyHeader sx={{ minWidth: 650 }} size="small">
+        <TableContainer sx={{ flex: 1, width: "100%", minWidth: 0, minHeight: 0, overflow: "auto" }}>
+            <Table stickyHeader sx={{ width: "100%", minWidth: 650 }} size="small">
               <TableHead
                 sx={{
                   bgcolor: "#f8fafc",
@@ -597,6 +606,17 @@ function ViewLeave() {
                 </TableRow>
               </TableHead>
     <TableBody>
+      {filteredLeaves.length === 0 && (
+        <TableRow>
+          <TableCell
+            colSpan={isHR ? 8 : 7}
+            align="center"
+            sx={{ py: 6, color: "text.secondary" }}
+          >
+            No leave records found.
+          </TableCell>
+        </TableRow>
+      )}
       <AnimatePresence>
         {filteredLeaves
           .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)

@@ -99,6 +99,8 @@ const formatAddressLines = (addr) => {
  * Aberdure Pharma Standard Salary Slip Paper View
  */
 function AberdureSalarySlipPaper({ comp, emp, rate, earn, ded, summary, paperRef }) {
+  const salaryColumnWidths = "24% 32% 24% 20%";
+
   return (
     <Paper
       ref={paperRef}
@@ -238,7 +240,8 @@ function AberdureSalarySlipPaper({ comp, emp, rate, earn, ded, summary, paperRef
         {/* 4. Salary Table Breakdown (4 Columns) */}
         <Box
           sx={{
-            display: "flex",
+            display: "grid",
+            gridTemplateColumns: salaryColumnWidths,
             bgcolor: "#e5e7eb",
             fontWeight: "bold",
             fontSize: "11px",
@@ -246,24 +249,29 @@ function AberdureSalarySlipPaper({ comp, emp, rate, earn, ded, summary, paperRef
             textAlign: "center",
           }}
         >
-          <Box sx={{ width: "24%", py: 0.6, borderRight: "1px solid #000000" }}>
+          <Box sx={{ py: 0.6, borderRight: "1px solid #000000" }}>
             RATE
           </Box>
-          <Box sx={{ width: "32%", py: 0.6, borderRight: "1px solid #000000" }}>
+          <Box sx={{ py: 0.6, borderRight: "1px solid #000000" }}>
             ACTUAL EARNING
           </Box>
-          <Box sx={{ width: "24%", py: 0.6, borderRight: "1px solid #000000" }}>
+          <Box sx={{ py: 0.6, borderRight: "1px solid #000000" }}>
             DEDUCTIONS
           </Box>
-          <Box sx={{ width: "20%", py: 0.6 }}>TOTAL</Box>
+          <Box sx={{ py: 0.6 }}>TOTAL</Box>
         </Box>
 
         {/* Table Body */}
-        <Box sx={{ display: "flex", fontSize: "11px" }}>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: salaryColumnWidths,
+            fontSize: "11px",
+          }}
+        >
           {/* 1. RATE Column */}
           <Box
             sx={{
-              width: "24%",
               borderRight: "1px solid #000000",
               p: 0.5,
               display: "flex",
@@ -296,7 +304,6 @@ function AberdureSalarySlipPaper({ comp, emp, rate, earn, ded, summary, paperRef
           {/* 2. ACTUAL EARNING Column */}
           <Box
             sx={{
-              width: "32%",
               borderRight: "1px solid #000000",
               p: 0.5,
               display: "flex",
@@ -329,7 +336,6 @@ function AberdureSalarySlipPaper({ comp, emp, rate, earn, ded, summary, paperRef
           {/* 3. DEDUCTIONS Column */}
           <Box
             sx={{
-              width: "24%",
               borderRight: "1px solid #000000",
               p: 0.5,
               display: "flex",
@@ -366,7 +372,6 @@ function AberdureSalarySlipPaper({ comp, emp, rate, earn, ded, summary, paperRef
           {/* 4. TOTAL Column */}
           <Box
             sx={{
-              width: "20%",
               p: 0.5,
               display: "flex",
               flexDirection: "column",
@@ -391,7 +396,8 @@ function AberdureSalarySlipPaper({ comp, emp, rate, earn, ded, summary, paperRef
         {/* 5. Total & Net Pay Row */}
         <Box
           sx={{
-            display: "flex",
+            display: "grid",
+            gridTemplateColumns: salaryColumnWidths,
             borderTop: "2px solid #000000",
             borderBottom: "2px solid #000000",
             fontWeight: "bold",
@@ -402,7 +408,6 @@ function AberdureSalarySlipPaper({ comp, emp, rate, earn, ded, summary, paperRef
         >
           <Box
             sx={{
-              width: "24%",
               px: 1,
               display: "flex",
               justifyContent: "space-between",
@@ -415,7 +420,6 @@ function AberdureSalarySlipPaper({ comp, emp, rate, earn, ded, summary, paperRef
 
           <Box
             sx={{
-              width: "32%",
               px: 1,
               textAlign: "right",
               borderRight: "1px solid #000000",
@@ -426,7 +430,6 @@ function AberdureSalarySlipPaper({ comp, emp, rate, earn, ded, summary, paperRef
 
           <Box
             sx={{
-              width: "24%",
               px: 1,
               textAlign: "right",
               borderRight: "1px solid #000000",
@@ -437,7 +440,6 @@ function AberdureSalarySlipPaper({ comp, emp, rate, earn, ded, summary, paperRef
 
           <Box
             sx={{
-              width: "20%",
               px: 1,
               display: "flex",
               justifyContent: "space-between",
@@ -1338,6 +1340,7 @@ function SalarySlip() {
             p: { xs: 1.5, sm: 3 },
             display: "flex",
             justifyContent: "center",
+            alignItems: "flex-start",
             overflowX: "auto",
           }}
         >

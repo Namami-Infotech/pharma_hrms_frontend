@@ -775,13 +775,13 @@ const EmployeeDetails = ({ employee, open, onClose, salary }) => {
                   />
                 </Grid>
 
-                <Grid item xs={12} sm={6} md={3}>
+                {/* <Grid item xs={12} sm={6} md={3}>
                   <DetailRow
                     icon={<TrendingUp sx={{ color: theme.palette.primary.main }} />}
                     label="Monthly Gross Salary"
                     value={`₹${parseFloat(employeeSalary.gross_salary || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })} / month`}
                   />
-                </Grid>
+                </Grid> */}
               </Grid>
             ) : (
               <Alert severity="info" sx={{ borderRadius: 2 }}>
@@ -1503,7 +1503,7 @@ function EmployeeList() {
     const advance = parseFloat(employeeData.advance) || 0;
     const lwf = parseFloat(employeeData.lwf) || 0;
 
-    const grossSalary = basic + da + hra + conveyance + specialAllowance;
+    const grossSalary = basic + da * 30 + hra + conveyance + specialAllowance;
     const totalDeductions = pf + esi + otherDeduction + tds + advance + lwf;
     const netTakeHome = grossSalary - totalDeductions;
 
@@ -1514,8 +1514,8 @@ function EmployeeList() {
       department: employeeData.Role,
       grade: employeeData.Grade,
       date_of_joining: employeeData.JoinDate,
-      basic_salary: basic + da,
-      basic_salary_per_annum: (basic + da) * 12,
+      basic_salary: basic,
+      basic_salary_per_annum: basic * 12,
       hra: hra,
       hra_per_annum: hra * 12,
       conveyance: conveyance,

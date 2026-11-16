@@ -144,8 +144,12 @@ function EnhancedViewExpense() {
         { params: { EmpId: user.emp_id, role: user.role } }
       );
 
-      if (response.data.success) {
-        const filteredExpenses = response.data.data.filter(expense =>
+      const expenseRecords = Array.isArray(response.data.data) ? response.data.data : [];
+      const isEmptyResult = expenseRecords.length === 0 &&
+        response.data.message === 'No expenses found for the given Employee ID.';
+
+      if (response.data.success || isEmptyResult) {
+        const filteredExpenses = expenseRecords.filter(expense =>
           employeeData.some(emp => emp.EmpId === expense.empId && emp.Tenent_Id === user.tenent_id)
         );
 
@@ -158,8 +162,9 @@ function EnhancedViewExpense() {
         });
 
         setExpenses(expenseData);
+        setError('');
       } else {
-        setError(response.data.message);
+        setError(response.data.message || 'Error fetching expense data');
       }
     } catch (error) {
       setError('Error fetching expense data');
@@ -590,6 +595,17 @@ function EnhancedViewExpense() {
                 </TableRow>
               </TableHead>
               <TableBody>
+                {filteredExpenses.length === 0 && (
+                  <TableRow>
+                    <TableCell
+                      colSpan={canApproveOrReject ? 7 : 6}
+                      align="center"
+                      sx={{ py: 6, color: 'text.secondary' }}
+                    >
+                      No expense records found.
+                    </TableCell>
+                  </TableRow>
+                )}
                 {filteredExpenses
                   .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                   .map((expense, index) => (

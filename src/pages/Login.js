@@ -218,12 +218,12 @@ export default function EnhancedLoginPage() {
 
       if (response.data.success) {
         login(response.data.data)
-        setSnackbarMessage("Login successful! Redirecting to dashboard...")
+        setSnackbarMessage("Login successful! Redirecting to attendance...")
         setSnackbarSeverity("success")
         setShowSnackbar(true)
 
         setTimeout(() => {
-          navigate("/dashboard")
+          navigate("/attendance")
         }, 1500)
       } else {
         setError(response.data.message)

@@ -9,7 +9,7 @@ function Leave() {
   return (
     <PageWrapper title="Leave Management">
       <Fade in timeout={500}>
-        <Box sx={{ maxWidth: 1800, mx: 'auto', minHeight: '100%' }}>
+        <Box sx={{ width: '100%', maxWidth: 1800, minWidth: 0, mx: 'auto', minHeight: '100%', boxSizing: 'border-box' }}>
           {user && user.emp_id ? (
             <ViewLeave EmpId={user.emp_id} />
           ) : (
