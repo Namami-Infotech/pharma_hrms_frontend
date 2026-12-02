@@ -134,34 +134,32 @@ function DealerList() {
         "Address",
         "Contact Info",
         "Email",
-        "Remarks",
+        "Products",
         "Added By",
       ],
     ];
 
-    dealers.forEach(
-      ({
-        DealerID,
-        DealerName,
-        Address,
-        ContactInfo,
-        CompanyName,
-        MailId,
-        Remarks,
-        AddedByName,
-      }) => {
-        csvRows.push([
-          `"${DealerID}"`,
-          `"${DealerName}"`,
-          `"${CompanyName}"`,
-          `"${Address}"`,
-          `"${ContactInfo}"`,
-          `"${MailId}"`,
-          `"${Remarks}"`,
-          `"${AddedByName}"`,
-        ]);
-      }
-    );
+    dealers.forEach(({
+      DealerID,
+      DealerName,
+      Address,
+      ContactInfo,
+      CompanyName,
+      MailId,
+      Remarks,
+      AddedByName,
+    }) => {
+      csvRows.push([
+        `"${DealerID || ""}"`,
+        `"${DealerName || ""}"`,
+        `"${CompanyName || ""}"`,
+        `"${Address || ""}"`,
+        `"${ContactInfo || ""}"`,
+        `"${MailId || ""}"`,
+        `"${Remarks || ""}"`,
+        `"${AddedByName || ""}"`,
+      ]);
+    });
 
     const csvContent = csvRows.map((row) => row.join(",")).join("\n");
     const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
@@ -386,7 +384,7 @@ function DealerList() {
                 <TableCell sx={{ minWidth: 180 }}>Address</TableCell>
                 <TableCell sx={{ whiteSpace: "nowrap" }}>Contact</TableCell>
                 <TableCell>Email</TableCell>
-                <TableCell>Remarks</TableCell>
+                <TableCell>Products</TableCell>
                 <TableCell sx={{ whiteSpace: "nowrap" }}>Added By</TableCell>
               </TableRow>
             </TableHead>
