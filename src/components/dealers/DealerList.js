@@ -492,7 +492,7 @@ function DealerList() {
                       </TableCell>
                       <TableCell sx={{ whiteSpace: "nowrap" }}>
                         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                          <Phone sx={{ fontSize: 16, color: "text.secondary" }} />
+                          {/* <Phone sx={{ fontSize: 16, color: "text.secondary" }} /> */}
                           <Typography variant="body2">
                             {dealer.ContactInfo || "-"}
                           </Typography>
